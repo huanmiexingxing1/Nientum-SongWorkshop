@@ -1,0 +1,3 @@
+Pillow>=8.0
+numpy>=1.19
+tkinterdnd2>=0.3

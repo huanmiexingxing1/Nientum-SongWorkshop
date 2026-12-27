@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# 本地运行数据 / 版权素材（不要提交进仓库）
+data/
+payload/
+*.nswpack
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.wav
+
+# 模组与素材提取构建产物
+mod/bin/
+mod/obj/
+mod/.vs/
+tools/_official_stage/
+tools/_refl/
+tools/ffmpeg/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+*.suo
+*.user
+Thumbs.db
+.DS_Store

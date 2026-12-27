@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>FreePlayProbe</AssemblyName>
+    <RootNamespace>FreePlayProbe</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- 默认按 Steam 默认路径查找正版 Nientum；也可用 -p:GameDir="你的游戏目录" 或环境变量 LIORA_GAME_DIR 覆盖 -->
+    <GameDir Condition="'$(GameDir)' == '' and '$(LIORA_GAME_DIR)' != ''">$(LIORA_GAME_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Liora</GameDir>
+    <BepCore>$(GameDir)\BepInEx\core</BepCore>
+    <Interop>$(GameDir)\BepInEx\interop</Interop>
+    <NoWarn>$(NoWarn);CS0436;CS0108;CS0618</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx.Core"><HintPath>$(BepCore)\BepInEx.Core.dll</HintPath></Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>$(BepCore)\BepInEx.Unity.IL2CPP.dll</HintPath></Reference>
+    <Reference Include="0Harmony"><HintPath>$(BepCore)\0Harmony.dll</HintPath></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(BepCore)\Il2CppInterop.Runtime.dll</HintPath></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(Interop)\Il2Cppmscorlib.dll</HintPath></Reference>
+    <Reference Include="RADataFormats"><HintPath>$(Interop)\RADataFormats.dll</HintPath></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(Interop)\Assembly-CSharp.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(Interop)\Newtonsoft.Json.dll</HintPath></Reference>
+    <Reference Include="FMODUnity"><HintPath>$(Interop)\FMODUnity.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule"><HintPath>$(Interop)\UnityEngine.UnityWebRequestModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Interop)\UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Interop)\UnityEngine.ImageConversionModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(Interop)\UnityEngine.AudioModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(Interop)\UnityEngine.ParticleSystemModule.dll</HintPath></Reference>
+    <Reference Include="Unity.2D.SpriteShape.Runtime"><HintPath>$(Interop)\Unity.2D.SpriteShape.Runtime.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.SpriteShapeModule"><HintPath>$(Interop)\UnityEngine.SpriteShapeModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule"><HintPath>$(Interop)\UnityEngine.UnityWebRequestAudioModule.dll</HintPath></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(Interop)\Unity.TextMeshPro.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(Interop)\UnityEngine.UI.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(Interop)\UnityEngine.UIModule.dll</HintPath></Reference>
+  </ItemGroup>
+
+</Project>
